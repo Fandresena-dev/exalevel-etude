@@ -1,0 +1,25 @@
+name: Test pre-merge
+on:
+    pull_request:
+        branches:
+            - develop
+        types:
+            - opened
+jobs:
+    build:
+        runs-on: ubuntu-24.04
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v3
+
+            - name: Build Docker image
+              uses: docker/build-push-action@v5
+              with:
+                  context: .
+                  file: ./Dockerfile
+                  push: false
+                  tags: registry.exalevel.com/cfs-africa/cfs-platform-api:nightly

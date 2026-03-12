@@ -1,0 +1,31 @@
+name: Test pre-merge
+
+on:
+    pull_request:
+        branches:
+            - develop
+        types:
+            - opened
+jobs:
+    build:
+        runs-on: ubuntu-24.04
+
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v4
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "20"
+
+            - name: Create .env file
+              run: |
+                  echo "VITE_API_BASE_URL=${{ vars.VITE_API_BASE_URL }}" >> .env
+                  echo "VITE_ENV=${{ vars.VITE_ENV }}" >> .env
+
+            - name: Install dependencies
+              run: npm install
+
+            - name: Build frontend
+              run: npm run build
